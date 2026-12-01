@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Empresarial · 1.000 empresas de Colombia 2024</title>
+<meta name="description" content="Mapas interactivos de ingresos, sectores, regiones y relaciones de las 1.000 empresas colombianas con estados financieros 2024. Cinco visualizaciones para explorar sin instalar nada.">
+<meta name="author" content="Daniel Amaya">
+<meta name="theme-color" content="#0f1117">
+<link rel="canonical" href="https://radarempresarial.co/">
+<link rel="alternate" hreflang="es" href="https://radarempresarial.co/">
+<link rel="alternate" hreflang="en" href="https://radarempresarial.co/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://radarempresarial.co/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Radar Empresarial">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Radar Empresarial · 1.000 empresas de Colombia 2024">
+<meta property="og:description" content="Cinco mapas interactivos de las 1.000 empresas colombianas con estados financieros 2024: ingresos, sectores, regiones, jerarquía y similitud.">
+<meta property="og:url" content="https://radarempresarial.co/">
+<meta property="og:image" content="https://radarempresarial.co/assets/og/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Radar Empresarial · 1.000 empresas de Colombia 2024">
+<meta name="twitter:description" content="Cinco mapas interactivos de las 1.000 empresas colombianas con estados financieros 2024.">
+<meta name="twitter:image" content="https://radarempresarial.co/assets/og/site.jpg">
+<script>
+/* apply the preferred language before first paint (no flash) */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = q || localStorage.getItem("re-lang") || (navigator.language || "es").slice(0, 2);
+    l = l === "en" ? "en" : "es";
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg-2: #141824;
+    --panel: #181b26;
+    --panel-2: #1b2030;
+    --line: #232838;
+    --line-2: #333a4d;
+    --text: #e8ebf3;
+    --muted: #98a2b8;
+    --dim: #6f7a91;
+    --accent: #4361ee;
+    --accent-2: #6c8cff;
+    --gold: #e0b34d;
+    --green: #59b98a;
+    --radius: 14px;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 22px; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; background: var(--accent); color: #fff;
+    padding: 10px 16px; border-radius: 0 0 8px 0; z-index: 100;
+  }
+  .skip:focus { left: 0; }
+
+  /* ---------- language ---------- */
+  html:not([data-lang="en"]) .en { display: none; }
+  html[data-lang="en"] .es { display: none; }
+
+  /* ---------- header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(15, 17, 23, .82);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .bar { display: flex; align-items: center; gap: 18px; min-height: 58px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: .2px; color: var(--text); }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 22px; height: 22px; color: var(--accent-2); }
+  .bar nav { display: flex; gap: 18px; margin-left: auto; font-size: 13px; }
+  .bar nav a { color: var(--muted); }
+  .bar nav a:hover { color: var(--text); text-decoration: none; }
+  .lang { display: flex; align-items: center; border: 1px solid var(--line-2); border-radius: 999px; overflow: hidden; }
+  .lang button {
+    appearance: none; border: 0; background: transparent; color: var(--dim);
+    font: 600 11px/1 inherit; letter-spacing: .08em; padding: 6px 9px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); }
+  @media (max-width: 720px) { .bar nav a.opt { display: none; } }
+  @media (max-width: 560px) {
+    .bar { gap: 12px; }
+    .bar nav { gap: 12px; }
+    .bar nav a.dot { display: none; }
+    .brand { font-size: 15px; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    padding: 74px 0 54px;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: -30% -10% auto -10%; height: 520px;
+    background:
+      radial-gradient(560px 300px at 18% 12%, rgba(67, 97, 238, .20), transparent 70%),
+      radial-gradient(520px 280px at 82% 0%, rgba(89, 185, 138, .12), transparent 70%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    position: relative; font: 600 11px/1 inherit; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent-2); margin: 0 0 18px;
+  }
+  h1 {
+    position: relative; margin: 0; max-width: 20ch;
+    font-size: clamp(2.15rem, 5.4vw, 3.75rem); line-height: 1.06; letter-spacing: -.022em; font-weight: 760;
+  }
+  h1 em { font-style: normal; color: var(--accent-2); }
+  .lede {
+    position: relative; margin: 20px 0 0; max-width: 62ch; font-size: clamp(1rem, 1.6vw, 1.13rem);
+    color: var(--muted);
+  }
+  .cta { position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px; border-radius: 10px;
+    padding: 11px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+    border: 1px solid transparent; transition: background .15s, border-color .15s, transform .15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #3652d6; text-decoration: none; transform: translateY(-1px); }
+  .btn-ghost { background: var(--panel-2); border-color: var(--line-2); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); text-decoration: none; }
+  .figures {
+    position: relative; display: grid; gap: 10px; margin-top: 44px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .figure {
+    background: linear-gradient(180deg, rgba(27, 32, 48, .8), rgba(24, 27, 38, .55));
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+  .figure b { display: block; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+  .figure span { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--dim); }
+
+  /* ---------- sections ---------- */
+  section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { margin-bottom: 30px; }
+  .sec-head .kicker { display: block; margin-bottom: 10px; }
+  .kicker { font: 600 11px/1 inherit; letter-spacing: .15em; text-transform: uppercase; color: var(--dim); }
+  h2 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -.015em; line-height: 1.2; }
+  .sec-head p { margin: 12px 0 0; color: var(--muted); font-size: 14px; max-width: 68ch; }
+
+  /* ---------- cards ---------- */
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  .card {
+    display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; transition: border-color .18s, transform .18s;
+  }
+  .card:hover { border-color: #313a52; transform: translateY(-2px); }
+  .shot { position: relative; display: block; background: #0d0f15; aspect-ratio: 16 / 10; overflow: hidden; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .card:hover .shot img { transform: scale(1.025); }
+  .shot .num {
+    position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 999px;
+    background: rgba(15, 17, 23, .8); border: 1px solid var(--line-2);
+    font: 600 10px/1.4 inherit; letter-spacing: .1em; color: var(--muted);
+    backdrop-filter: blur(4px);
+  }
+  .card .body { display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 16px; flex: 1; }
+  .card h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+  .facts li {
+    font-size: 11px; letter-spacing: .02em; color: #aab4c9;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px;
+  }
+  .card .actions { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; }
+  .card .actions a, .card .actions button {
+    font: 600 12.5px/1 inherit; padding: 8px 13px; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .card .actions a { background: var(--accent); color: #fff; }
+  .card .actions a:hover { background: #3652d6; text-decoration: none; }
+  .card .actions button { background: transparent; border: 1px solid var(--line-2); color: var(--muted); }
+  .card .actions button:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ---------- composition ---------- */
+  .split { display: grid; gap: 34px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+  .rank h3 { margin: 0 0 4px; font-size: 15px; }
+  .rank .note { margin: 0 0 18px; color: var(--dim); font-size: 12px; }
+  .rank ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .rank li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; }
+  .rank .lbl { font-size: 13.5px; color: var(--text); }
+  .rank .lbl small { color: var(--dim); font-size: 11.5px; margin-left: 6px; }
+  .rank .val { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); }
+  .rank .track { display: block; grid-column: 1 / -1; height: 7px; border-radius: 999px; background: var(--bg-2); overflow: hidden; }
+  .rank .fill { display: block; height: 100%; width: var(--w); border-radius: 999px; background: var(--accent); min-width: 2px; }
+  .rank.alt .fill { background: var(--green); }
+  .rank li.top .lbl { font-weight: 600; }
+  .rank li.top .fill { background: var(--accent-2); }
+  .rank.alt li.top .fill { background: #7fd1a9; }
+
+  /* ---------- how to read ---------- */
+  .how { display: grid; gap: 26px; grid-template-columns: 1.15fr .85fr; }
+  @media (max-width: 860px) { .how { grid-template-columns: 1fr; } }
+  .steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .steps li {
+    display: grid; grid-template-columns: 30px 1fr; gap: 12px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+  .steps .n {
+    width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+    background: var(--bg-2); border: 1px solid var(--line-2); color: var(--accent-2);
+    font: 700 11px/1 inherit;
+  }
+  .steps b { display: block; font-size: 13.5px; }
+  .steps span.d { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  dl.gloss { margin: 0; display: grid; gap: 12px; }
+  dl.gloss div { border-left: 2px solid var(--line-2); padding-left: 14px; }
+  dl.gloss dt { font-size: 13px; font-weight: 600; color: var(--text); }
+  dl.gloss dd { margin: 2px 0 0; font-size: 12.8px; color: var(--muted); }
+
+  /* ---------- data ---------- */
+  .data { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+  .data .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .data .box h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .data .box p, .data .box ul { margin: 0; font-size: 13px; color: var(--muted); }
+  .data .box ul { padding-left: 18px; }
+  .data .box li + li { margin-top: 4px; }
+  .data code { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); background: var(--bg-2); padding: 2px 5px; border-radius: 4px; }
+
+  /* ---------- footer ---------- */
+  footer { padding: 36px 0 46px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: 12.5px; color: var(--dim); }
+  footer a { color: var(--muted); }
+  footer .sp { margin-left: auto; }
+
+  /* ---------- lightbox ---------- */
+  dialog.lb {
+    border: 1px solid var(--line-2); border-radius: 14px; padding: 0; max-width: min(96vw, 1180px);
+    background: var(--panel); color: var(--text); overflow: hidden;
+  }
+  dialog.lb::backdrop { background: rgba(6, 8, 12, .8); backdrop-filter: blur(3px); }
+  dialog.lb img { width: 100%; height: auto; }
+  dialog.lb .cap {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 12px 16px;
+    border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted);
+  }
+  dialog.lb .cap b { color: var(--text); font-size: 13px; }
+  dialog.lb .cap .close {
+    margin-left: auto; background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text);
+    border-radius: 8px; padding: 7px 12px; font: 600 12px/1 inherit; cursor: pointer;
+  }
+  dialog.lb .cap .close:hover { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<a class="skip" href="#vistas"><span class="es">Saltar a las visualizaciones</span><span class="en">Skip to the visualizations</span></a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
+        <circle cx="12" cy="12" r="5.2" stroke="currentColor" stroke-width="1.6" opacity=".75"/>
+        <circle cx="12" cy="12" r="1.7" fill="currentColor"/>
+        <path d="M12 12 18.6 5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      Radar Empresarial
+    </a>
+    <nav aria-label="Principal">
+      <a href="#vistas" class="dot"><span class="es">Visualizaciones</span><span class="en">Visualizations</span></a>
+      <a href="#datos" class="opt"><span class="es">Datos</span><span class="en">Data</span></a>
+      <a href="https://github.com/DaniAmaya/radar-empresarial" class="ext" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang-btn="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="es">Colombia · estados financieros 2024</span><span class="en">Colombia · 2024 financial statements</span></p>
+      <h1>
+        <span class="es">Mil empresas.<br><em>Cinco formas de mirarlas.</em></span>
+        <span class="en">One thousand companies.<br><em>Five ways to look at them.</em></span>
+      </h1>
+      <p class="lede">
+        <span class="es">Mapas interactivos de ingresos, sectores, regiones, jerarquías y afinidades entre las 1.000 empresas colombianas con estados financieros de 2024. Sin instalar nada: abre una vista, busca y explora.</span>
+        <span class="en">Interactive maps of revenue, sectors, regions, hierarchies and affinities across the 1,000 Colombian companies with 2024 financial statements. Nothing to install: open a view, search and explore.</span>
+      </p>
+      <div class="cta">
+        <a class="btn-primary" href="#vistas">
+          <span class="es">Explorar las vistas</span><span class="en">Explore the views</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn-ghost" href="#como"><span class="es">Cómo leerlas</span><span class="en">How to read them</span></a>
+      </div>
+      <div class="figures">
+        <div class="figure"><b>1.000</b><span class="es">empresas</span><span class="en">companies</span></div>
+        <div class="figure"><b>$1.183,6 bill.</b><span class="es">ingresos 2024 (COP)</span><span class="en">2024 revenue (COP)</span></div>
+        <div class="figure"><b>22</b><span class="es">departamentos</span><span class="en">departments</span></div>
+        <div class="figure"><b>6</b><span class="es">macrosectores</span><span class="en">macro-sectors</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="vistas">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker"><span class="es">Las cinco vistas</span><span class="en">The five views</span></span>
+        <h2><span class="es">Qué puedes ver</span><span class="en">What you can see</span></h2>
+        <p><span class="es">Cada vista responde una pregunta distinta sobre el mismo conjunto de empresas. Todas abren en una página propia, en español, con búsqueda y zoom.</span><span class="en">Each view answers a different question about the same set of companies. Every one opens on its own page, in Spanish, with search and zoom.</span></p>
+      </div>
+
+      <div class="grid">
+
+        <article class="card">
+          <a class="shot" href="/grafos/flujo.html" aria-hidden="true" tabindex="-1">
+            <img src="/assets/previews/flujo.webp" width="1400" height="875" loading="lazy" decoding="async" alt="">
+            <span class="num">01</span>
+          </a>
+          <div class="body">
+            <h3><span class="es">Flujo de ingresos</span><span class="en">Revenue flow</span></h3>
+            <p>
+              <span class="es">Cómo baja el ingreso desde el total del país hasta cada departamento y macrosector, con el ancho de cada cinta proporcional a los pesos.</span>
+              <span class="en">How revenue flows from the national total down to each department and macro-sector, with each ribbon's width proportional to its share.</span>
+            </p>
+            <ul class="facts">
+              <li><span class="es">8 regiones</span><span class="en">8 regions</span></li>
+              <li><span class="es">22 departamentos</span><span class="en">22 departments</span></li>
+              <li><span class="es">6 macrosectores</span><span class="en">6 macro-sectors</span></li>
+            </ul>
+            <div class="actions">
+              <a href="/grafos/flujo.html"><span class="es">Abrir</span><span class="en">Open</span> <span aria-hidden="true">→</span></a>
+              <button type="button" data-preview="flujo" data-title-es="Flujo de ingresos" data-title-en="Revenue flow"><span class="es">Vista previa</span><span class="en">Preview</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot" href="/grafos/entidades.html" aria-hidden="true" tabindex="-1">
+            <img src="/assets/previews/entidades.webp" width="1400" height="875" loading="lazy" decoding="async" alt="">
+            <span class="num">02</span>
+          </a>
+          <div class="body">
+            <h3><span class="es">Empresa / entidad</span><span class="en">Company / attribute</span></h3>
+            <p>
+              <span class="es">Cada empresa conectada a cuatro entidades —departamento, clase CIIU, macrosector y grupo NIIF—, sin relaciones entre empresas.</span>
+              <span class="en">Each company linked to four attributes —department, CIIU class, macro-sector and IFRS group— with no company-to-company edges.</span>
+            </p>
+            <ul class="facts">
+              <li><span class="es">159 entidades</span><span class="en">159 attributes</span></li>
+              <li><span class="es">4.000 aristas</span><span class="en">4,000 edges</span></li>
+              <li><span class="es">tamaño = ingresos</span><span class="en">size = revenue</span></li>
+            </ul>
+            <div class="actions">
+              <a href="/grafos/entidades.html"><span class="es">Abrir</span><span class="en">Open</span> <span aria-hidden="true">→</span></a>
+              <button type="button" data-preview="entidades" data-title-es="Empresa / entidad" data-title-en="Company / attribute"><span class="es">Vista previa</span><span class="en">Preview</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot" href="/grafos/bipartito.html" aria-hidden="true" tabindex="-1">
+            <img src="/assets/previews/bipartito.webp" width="1400" height="875" loading="lazy" decoding="async" alt="">
+            <span class="num">03</span>
+          </a>
+          <div class="body">
+            <h3><span class="es">Bipartito</span><span class="en">Bipartite</span></h3>
+            <p>
+              <span class="es">Empresas y atributos en un solo tablero: macrosector, región, departamento, ciudad, supervisor y grupo NIIF.</span>
+              <span class="en">Companies and attributes on a single board: macro-sector, region, department, city, regulator and IFRS group.</span>
+            </p>
+            <ul class="facts">
+              <li><span class="es">1.122 nodos</span><span class="en">1,122 nodes</span></li>
+              <li><span class="es">6.000 aristas</span><span class="en">6,000 edges</span></li>
+              <li><span class="es">824 en Supersociedades</span><span class="en">824 under Supersociedades</span></li>
+            </ul>
+            <div class="actions">
+              <a href="/grafos/bipartito.html"><span class="es">Abrir</span><span class="en">Open</span> <span aria-hidden="true">→</span></a>
+              <button type="button" data-preview="bipartito" data-title-es="Bipartito" data-title-en="Bipartite"><span class="es">Vista previa</span><span class="en">Preview</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot" href="/grafos/jerarquico.html" aria-hidden="true" tabindex="-1">
+            <img src="/assets/previews/jerarquico.webp" width="1400" height="875" loading="lazy" decoding="async" alt="">
+            <span class="num">04</span>
+          </a>
+          <div class="body">
+            <h3><span class="es">Jerárquico</span><span class="en">Hierarchy</span></h3>
+            <p>
+              <span class="es">El árbol completo: Colombia → macrosector → región → departamento → ciudad → empresa. Cada nodo indica cuántas empresas contiene.</span>
+              <span class="en">The full tree: Colombia → macro-sector → region → department → city → company. Each node shows how many companies it contains.</span>
+            </p>
+            <ul class="facts">
+              <li><span class="es">6 niveles</span><span class="en">6 levels</span></li>
+              <li><span class="es">1.269 nodos</span><span class="en">1,269 nodes</span></li>
+              <li><span class="es">mejor en computador</span><span class="en">best on desktop</span></li>
+            </ul>
+            <div class="actions">
+              <a href="/grafos/jerarquico.html"><span class="es">Abrir</span><span class="en">Open</span> <span aria-hidden="true">→</span></a>
+              <button type="button" data-preview="jerarquico" data-title-es="Jerárquico" data-title-en="Hierarchy"><span class="es">Vista previa</span><span class="en">Preview</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot" href="/grafos/similitud.html" aria-hidden="true" tabindex="-1">
+            <img src="/assets/previews/similitud.webp" width="1400" height="875" loading="lazy" decoding="async" alt="">
+            <span class="num">05</span>
+          </a>
+          <div class="body">
+            <h3><span class="es">Similitud</span><span class="en">Similarity</span></h3>
+            <p>
+              <span class="es">Empresas parecidas por división CIIU, departamento, ciudad y tamaño. El tamaño del nodo es el patrimonio; el borde rojo marca patrimonio negativo.</span>
+              <span class="en">Companies alike by CIIU division, department, city and size. Node size is equity; a red border marks negative equity.</span>
+            </p>
+            <ul class="facts">
+              <li><span class="es">3.417 aristas</span><span class="en">3,417 edges</span></li>
+              <li><span class="es">34 componentes</span><span class="en">34 components</span></li>
+              <li><span class="es">23 aisladas</span><span class="en">23 isolated</span></li>
+            </ul>
+            <div class="actions">
+              <a href="/grafos/similitud.html"><span class="es">Abrir</span><span class="en">Open</span> <span aria-hidden="true">→</span></a>
+              <button type="button" data-preview="similitud" data-title-es="Similitud" data-title-en="Similarity"><span class="es">Vista previa</span><span class="en">Preview</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="composicion">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker"><span class="es">Composición</span><span class="en">Composition</span></span>
+        <h2><span class="es">De dónde vienen los ingresos</span><span class="en">Where the revenue comes from</span></h2>
+        <p><span class="es">Participación sobre los $1.183,6 billones reportados. Las barras están escaladas al primer lugar de cada lista; el porcentaje y el monto son exactos.</span><span class="en">Share of the COP 1,183.6 trillion reported. Bars are scaled to the top item of each list; the percentage and amount are exact.</span></p>
+      </div>
+
+      <div class="split">
+        <div class="rank">
+          <h3><span class="es">Por macrosector</span><span class="en">By macro-sector</span></h3>
+          <p class="note"><span class="es">Segmentos tal como aparecen en los datos de origen.</span><span class="en">Segments as labelled in the source data.</span></p>
+          <ol>
+            <li class="top"><span class="lbl">Comercio <small>309</small></span><span class="val">30,9% · $365,9 bill.</span><span class="track"><span class="fill" style="--w:100%"></span></span></li>
+            <li><span class="lbl">Servicios <small>262</small></span><span class="val">25,9% · $306,6 bill.</span><span class="track"><span class="fill" style="--w:83.8%"></span></span></li>
+            <li><span class="lbl">Manufactura <small>292</small></span><span class="val">23,1% · $273,8 bill.</span><span class="track"><span class="fill" style="--w:74.8%"></span></span></li>
+            <li><span class="lbl">Minero-hidrocarburos <small>49</small></span><span class="val">15,5% · $183,7 bill.</span><span class="track"><span class="fill" style="--w:50.2%"></span></span></li>
+            <li><span class="lbl">Construcción <small>64</small></span><span class="val">3,1% · $36,4 bill.</span><span class="track"><span class="fill" style="--w:9.9%"></span></span></li>
+            <li><span class="lbl">Agropecuario <small>24</small></span><span class="val">1,5% · $17,2 bill.</span><span class="track"><span class="fill" style="--w:4.7%"></span></span></li>
+          </ol>
+        </div>
+
+        <div class="rank alt">
+          <h3><span class="es">Por región</span><span class="en">By region</span></h3>
+          <p class="note"><span class="es">El número pequeño son las empresas de cada región.</span><span class="en">The small number is the company count per region.</span></p>
+          <ol>
+            <li class="top"><span class="lbl">Bogotá – Cundinamarca <small>533</small></span><span class="val">62,0% · $733,8 bill.</span><span class="track"><span class="fill" style="--w:100%"></span></span></li>
+            <li><span class="lbl">Antioquia <small>173</small></span><span class="val">15,8% · $187,3 bill.</span><span class="track"><span class="fill" style="--w:25.5%"></span></span></li>
+            <li><span class="lbl">Costa Atlántica <small>98</small></span><span class="val">10,7% · $126,3 bill.</span><span class="track"><span class="fill" style="--w:17.2%"></span></span></li>
+            <li><span class="lbl">Costa Pacífica <small>111</small></span><span class="val">7,2% · $85,0 bill.</span><span class="track"><span class="fill" style="--w:11.6%"></span></span></li>
+            <li><span class="lbl">Centro – Oriente <small>39</small></span><span class="val">2,1% · $24,3 bill.</span><span class="track"><span class="fill" style="--w:3.3%"></span></span></li>
+            <li><span class="lbl">Eje Cafetero <small>34</small></span><span class="val">1,7% · $20,5 bill.</span><span class="track"><span class="fill" style="--w:2.8%"></span></span></li>
+            <li><span class="lbl">Centro – Sur <small>6</small></span><span class="val">0,3% · $3,8 bill.</span><span class="track"><span class="fill" style="--w:0.5%"></span></span></li>
+            <li><span class="lbl">Otros <small>6</small></span><span class="val">0,2% · $2,6 bill.</span><span class="track"><span class="fill" style="--w:0.35%"></span></span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker"><span class="es">Cómo leerlas</span><span class="en">How to read them</span></span>
+        <h2><span class="es">Cuatro gestos y cinco siglas</span><span class="en">Four gestures and five acronyms</span></h2>
+      </div>
+
+      <div class="how">
+        <ol class="steps">
+          <li>
+            <span class="n">1</span>
+            <div>
+              <b><span class="es">Buscar</span><span class="en">Search</span></b>
+              <span class="d"><span class="es">Escribe una empresa, departamento, sector o código CIIU. Lo que coincide se queda iluminado y el resto se atenúa.</span><span class="en">Type a company, department, sector or CIIU code. Matches stay lit and everything else dims.</span></span>
+            </div>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <div>
+              <b><span class="es">Pasar el cursor</span><span class="en">Hover or tap</span></b>
+              <span class="d"><span class="es">Al pasar sobre un nodo se resaltan sus vecinos: sirve para seguir una empresa hasta su departamento o sector.</span><span class="en">Hovering a node highlights its neighbours: follow a company up to its department or sector.</span></span>
+            </div>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <div>
+              <b><span class="es">Arrastrar y hacer zoom</span><span class="en">Drag and zoom</span></b>
+              <span class="d"><span class="es">Arrastra un nodo para reacomodarlo, o desplaza y pellizca el lienzo para acercarte a una zona densa.</span><span class="en">Drag a node to rearrange it, or pan and pinch the canvas to zoom into a crowded area.</span></span>
+            </div>
+          </li>
+          <li>
+            <span class="n">4</span>
+            <div>
+              <b><span class="es">Ajustar y congelar</span><span class="en">Fit and freeze</span></b>
+              <span class="d"><span class="es">«Ajustar» recentra el grafo; «Etiquetas» muestra u oculta nombres; «Físicas» detiene el movimiento para leer con calma.</span><span class="en">“Fit” recentres the graph; “Labels” toggles names; “Physics” stops the motion so you can read calmly.</span></span>
+            </div>
+          </li>
+        </ol>
+
+        <dl class="gloss">
+          <div>
+            <dt><span class="es">Macrosector</span><span class="en">Macro-sector</span></dt>
+            <dd><span class="es">Los seis grandes bloques de actividad: comercio, servicios, manufactura, minero-hidrocarburos, construcción y agropecuario.</span><span class="en">Six broad activity blocks: trade, services, manufacturing, mining &amp; hydrocarbons, construction and agriculture.</span></dd>
+          </div>
+          <div>
+            <dt>CIIU</dt>
+            <dd><span class="es">Clasificación Industrial Internacional Uniforme. En estas vistas se usa la clase de cuatro dígitos.</span><span class="en">International Standard Industrial Classification. These views use the four-digit class.</span></dd>
+          </div>
+          <div>
+            <dt>NIIF</dt>
+            <dd><span class="es">Normas Internacionales de Información Financiera: el grupo contable bajo el cual reporta cada empresa.</span><span class="en">International Financial Reporting Standards: the accounting group each company reports under.</span></dd>
+          </div>
+          <div>
+            <dt>Supersociedades</dt>
+            <dd><span class="es">Superintendencia de Sociedades, entidad que vigila y recibe los estados financieros de 824 de estas 1.000 empresas.</span><span class="en">Colombia's corporate superintendent, which supervises and collects filings for 824 of these 1,000 companies.</span></dd>
+          </div>
+          <div>
+            <dt><span class="es">bill. / mil mm</span><span class="en">bill. / mil mm</span></dt>
+            <dd><span class="es">Pesos colombianos. «bill.» = billones (10¹²) y «mil mm» = miles de millones (10⁹).</span><span class="en">Colombian pesos. “bill.” = trillions (10¹²) and “mil mm” = billions (10⁹).</span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="datos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker"><span class="es">Datos y límites</span><span class="en">Data and caveats</span></span>
+        <h2><span class="es">De dónde salen las cifras</span><span class="en">Where the numbers come from</span></h2>
+      </div>
+
+      <div class="data">
+        <div class="box">
+          <h3><span class="es">Universo</span><span class="en">Scope</span></h3>
+          <p><span class="es">1.000 empresas colombianas con estados financieros de 2024. Los agregados suman $1.183,6 billones en ingresos y se reparten en 22 departamentos, 8 regiones y 6 macrosectores.</span><span class="en">1,000 Colombian companies with 2024 financial statements. Aggregates add up to COP 1,183.6 trillion in revenue across 22 departments, 8 regions and 6 macro-sectors.</span></p>
+        </div>
+        <div class="box">
+          <h3><span class="es">Fuente</span><span class="en">Source</span></h3>
+          <ul>
+            <li><span class="es">Estados financieros reportados a la Superintendencia de Sociedades (824 de 1.000 empresas).</span><span class="en">Financial statements filed with the Superintendencia de Sociedades (824 of 1,000 companies).</span></li>
+            <li><span class="es">El resto reporta ante otras superintendencias.</span><span class="en">The rest report to other supervisory bodies.</span></li>
+            <li><span class="es">Cifras en pesos colombianos, sin ajuste por inflación.</span><span class="en">Figures in Colombian pesos, not inflation-adjusted.</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3><span class="es">Aviso</span><span class="en">Disclaimer</span></h3>
+          <p><span class="es">Visualización informativa construida con datos públicos. No es asesoría financiera, contable ni de inversión. Los errores de reporte de origen se conservan tal cual.</span><span class="en">An informative visualization built on public data. It is not financial, accounting or investment advice. Reporting errors in the source data are kept as-is.</span></p>
+        </div>
+        <div class="box">
+          <h3><span class="es">Reutilizar y citar</span><span class="en">Reuse and citation</span></h3>
+          <p>
+            <span class="es">Texto y visualizaciones bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; código bajo MIT. Cita sugerida:</span>
+            <span class="en">Text and visualizations under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; code under MIT. Suggested citation:</span>
+          </p>
+          <p style="margin-top:8px"><code>Radar Empresarial (2026). 1.000 empresas Colombia 2024. radarempresarial.co</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <span class="es">Daniel Amaya · Hecho en Colombia</span><span class="en">Daniel Amaya · Made in Colombia</span></span>
+    <a href="https://github.com/DaniAmaya/radar-empresarial" target="_blank" rel="noopener">GitHub</a>
+    <a href="/sitemap.xml"><span class="es">Mapa del sitio</span><span class="en">Sitemap</span></a>
+    <span class="sp"><span class="es">Datos 2024 · actualizado nov 2026</span><span class="en">2024 data · updated Nov 2026</span></span>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lb-title">
+  <img id="lb-img" src="/assets/previews/flujo.webp" alt="" width="1400" height="875">
+  <div class="cap">
+    <b id="lb-title"></b>
+    <span><span class="es">Imagen fija · la versión interactiva tiene zoom y búsqueda</span><span class="en">Still image · the interactive version has zoom and search</span></span>
+    <button type="button" class="close" id="lb-close"><span class="es">Cerrar</span><span class="en">Close</span></button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var META = {
+    es: {
+      title: "Radar Empresarial · 1.000 empresas de Colombia 2024",
+      desc: "Mapas interactivos de ingresos, sectores, regiones y relaciones de las 1.000 empresas colombianas con estados financieros 2024."
+    },
+    en: {
+      title: "Radar Empresarial · 1,000 Colombian companies, 2024",
+      desc: "Interactive maps of revenue, sectors, regions and relationships across the 1,000 Colombian companies with 2024 financial statements."
+    }
+  };
+
+  function applyLang(lang, remember) {
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute("content", META[lang].desc);
+    document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.langBtn === lang));
+    });
+    if (remember) {
+      try { localStorage.setItem("re-lang", lang); } catch (e) {}
+      var url = new URL(location.href);
+      if (lang === "en") url.searchParams.set("lang", "en");
+      else url.searchParams.delete("lang");
+      history.replaceState(null, "", url);
+    }
+  }
+
+  applyLang(document.documentElement.dataset.lang === "en" ? "en" : "es", false);
+
+  document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.dataset.langBtn, true); });
+  });
+
+  /* lightbox */
+  var lb = document.getElementById("lb");
+  var lbImg = document.getElementById("lb-img");
+  var lbTitle = document.getElementById("lb-title");
+  var closeBtn = document.getElementById("lb-close");
+  var currentPreview = null;
+
+  function titleFor(btn) {
+    var lang = document.documentElement.dataset.lang;
+    return lang === "en" ? btn.dataset.titleEn : btn.dataset.titleEs;
+  }
+
+  function openPreview(btn) {
+    currentPreview = btn;
+    lbImg.src = "/assets/previews/" + btn.dataset.preview + ".webp";
+    lbImg.alt = "";
+    lbTitle.textContent = titleFor(btn);
+    if (typeof lb.showModal === "function") lb.showModal();
+    else lb.setAttribute("open", "");
+  }
+
+  document.querySelectorAll("[data-preview]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openPreview(btn); });
+  });
+
+  closeBtn.addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) {
+    if (e.target === lb) lb.close();          /* click on backdrop */
+  });
+  /* keep the caption in sync if the language changes while the dialog is open */
+  document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (lb.open && currentPreview) lbTitle.textContent = titleFor(currentPreview);
+    });
+  });
+})();
+</script>
+</body>
+</html>

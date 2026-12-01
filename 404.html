@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · Radar Empresarial</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Página no encontrada en Radar Empresarial. Vuelve al inicio para explorar las cinco visualizaciones de las 1.000 empresas colombianas de 2024.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px;
+    background: #0f1117; color: #e8ebf3;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .box { max-width: 540px; }
+  .code { font: 700 11px/1 inherit; letter-spacing: .18em; color: #4361ee; text-transform: uppercase; }
+  h1 { margin: 14px 0 10px; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -.02em; }
+  p { margin: 0 0 22px; color: #98a2b8; font-size: 15px; }
+  p.en { display: none; }
+  html[data-lang="en"] p.es { display: none; }
+  html[data-lang="en"] p.en { display: block; }
+  a.btn {
+    display: inline-flex; gap: 8px; align-items: center; text-decoration: none;
+    background: #4361ee; color: #fff; font-weight: 600; font-size: 14px;
+    padding: 10px 16px; border-radius: 9px;
+  }
+  a.btn:hover { background: #3652d6; }
+  ul { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  ul a { color: #98a2b8; font-size: 13.5px; text-decoration: none; }
+  ul a:hover { color: #e8ebf3; }
+</style>
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      var l = q || localStorage.getItem("re-lang") || (navigator.language || "es").slice(0, 2);
+      l = l === "en" ? "en" : "es";
+      document.documentElement.lang = l;
+      document.documentElement.dataset.lang = l;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+  <div class="box">
+    <p class="code">Error 404</p>
+    <h1>Esta página no existe</h1>
+    <p class="es">Puede que el enlace esté mal escrito o que la visualización haya cambiado de nombre. Vuelve al inicio y elige una de las cinco vistas.</p>
+    <p class="en">The link may be misspelled or the visualization may have moved. Go back to the start and pick one of the five views.</p>
+    <a class="btn" href="/">← <span class="es" style="display:inline">Volver al inicio</span><span class="en" style="display:none">Back to start</span></a>
+    <ul>
+      <li><a href="/grafos/flujo.html">01 · Flujo de ingresos</a></li>
+      <li><a href="/grafos/entidades.html">02 · Empresa / entidad</a></li>
+      <li><a href="/grafos/bipartito.html">03 · Bipartito</a></li>
+      <li><a href="/grafos/jerarquico.html">04 · Jerárquico</a></li>
+      <li><a href="/grafos/similitud.html">05 · Similitud</a></li>
+    </ul>
+  </div>
+</body>
+</html>
