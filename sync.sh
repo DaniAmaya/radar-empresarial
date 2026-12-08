@@ -64,8 +64,8 @@ for g in "${GRAPHS[@]}"; do
     "$(k "assets/og/$g.jpg")"
 done
 
-# hub social image: reuse the flow view (the most legible still frame)
-cp assets/og/flujo.jpg assets/og/site.jpg 2>/dev/null || true
+# hub social image: the company/attribute view reads best as a card
+cp assets/og/entidades.jpg assets/og/site.jpg 2>/dev/null || true
 
 echo
 python3 tools/inject.py "${GRAPHS[@]/#/grafos/}" 2>/dev/null || \

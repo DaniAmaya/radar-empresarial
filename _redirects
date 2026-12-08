@@ -1,11 +1,11 @@
 # Friendly short links: radarempresarial.co/<view>
-/flujo      /grafos/flujo.html      301
-/entidades  /grafos/entidades.html  301
-/bipartito  /grafos/bipartito.html  301
-/jerarquico /grafos/jerarquico.html 301
-/similitud  /grafos/similitud.html  301
+/flujo      /grafos/flujo      301
+/entidades  /grafos/entidades  301
+/bipartito  /grafos/bipartito  301
+/jerarquico /grafos/jerarquico 301
+/similitud  /grafos/similitud  301
 
 # Legacy/typo-proof aliases
-/flow       /grafos/flujo.html      301
-/hierarchy  /grafos/jerarquico.html 301
-/similarity /grafos/similitud.html  301
+/flow       /grafos/flujo      301
+/hierarchy  /grafos/jerarquico 301
+/similarity /grafos/similitud  301

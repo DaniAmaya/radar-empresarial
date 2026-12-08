@@ -108,7 +108,7 @@ def inject(path: pathlib.Path) -> str:
     head = HEAD.format(
         desc=meta["desc"],
         title=meta["title"],
-        url=f"{SITE}/grafos/{slug}.html",
+        url=f"{SITE}/grafos/{slug}",
         site=SITE,
         slug=slug,
     )

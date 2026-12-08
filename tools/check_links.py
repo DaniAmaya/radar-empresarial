@@ -24,8 +24,10 @@ def check_refs(page: pathlib.Path) -> None:
         ref = m.group(1)
         if ref.startswith("//"):
             continue
-        target = ROOT / ("index.html" if ref == "/" else ref.lstrip("/"))
-        if not target.exists():
+        rel = ref.strip("/")
+        target = ROOT / ("index.html" if rel == "" else rel)
+        # Cloudflare Pages serves /grafos/entidades for grafos/entidades.html
+        if not target.exists() and not (ROOT / f"{rel}.html").exists():
             problems.append(f"{page.relative_to(ROOT)}: broken reference {ref}")
 
 
@@ -49,7 +51,7 @@ def check_graphs() -> None:
         html = page.read_text(encoding="utf-8")
         for needle, label in (
             ('id="re-home"', "navigation pill"),
-            (f'rel="canonical" href="https://radarempresarial.co/grafos/{slug}.html"', "canonical"),
+            (f'rel="canonical" href="https://radarempresarial.co/grafos/{slug}"', "canonical"),
             (f'assets/og/{slug}.jpg', "og:image"),
         ):
             if needle not in html:
